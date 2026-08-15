@@ -1,0 +1,272 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Cairo', sans-serif;
+}
+
+body {
+    background-color: #fcfcfc;
+    color: #333;
+    direction: rtl;
+}
+
+/* الهيدر */
+.header {
+    background-color: #1a1a1a;
+    color: #fff;
+    padding: 15px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 800;
+    color: #fff;
+}
+
+.logo span {
+    color: #d4af37;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 20px;
+}
+
+.nav-menu a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.nav-menu a:hover, .nav-menu a.active {
+    color: #d4af37;
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background-color: #fff;
+    border-radius: 2px;
+}
+
+/* حاوية المنيو */
+.menu-wrapper {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 15px;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 20px;
+    color: #555;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+/* شريط الأقسام المخصص للموبايل والتصفح الأفقي */
+.categories-container {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding: 10px 5px 20px 5px;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    white-space: nowrap;
+}
+
+/* إخفاء شريط التمرير مظهرياً */
+.categories-container::-webkit-scrollbar {
+    display: none;
+}
+.categories-container {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* أزرار الأقسام */
+.filter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border: 1.5px solid #d4af37;
+    background-color: #fff;
+    color: #333;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.filter-btn.active, .filter-btn:hover {
+    background-color: #d4af37;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+}
+
+.icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+/* حركة الثلج المتحرك */
+.ice-container {
+    position: relative;
+    display: inline-block;
+}
+
+.ice-anim {
+    display: inline-block;
+    font-size: 12px;
+    margin-right: -4px;
+    animation: dropIce 1.8s infinite ease-in-out;
+}
+
+@keyframes dropIce {
+    0% { transform: translateY(-4px) rotate(0deg); opacity: 0.8; }
+    50% { transform: translateY(3px) rotate(45deg); opacity: 1; }
+    100% { transform: translateY(-4px) rotate(0deg); opacity: 0.8; }
+}
+
+/* حركة النار للمشويات */
+.fire-anim {
+    display: inline-block;
+    animation: pulseFire 1s infinite alternate;
+}
+
+@keyframes pulseFire {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.25); }
+}
+
+/* حركة البخار للأكل والأشربة الساخنة */
+.steam-anim {
+    display: inline-block;
+    animation: steamRise 1.4s infinite alternate ease-in-out;
+}
+
+@keyframes steamRise {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-4px); }
+}
+
+/* حركة عائمة للأيقونات */
+.float-anim {
+    display: inline-block;
+    animation: gentleFloat 2s infinite ease-in-out alternate;
+}
+
+@keyframes gentleFloat {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-3px); }
+}
+
+/* شبكة كروت الطعام وتنسيق المحاذاة (تمت المعالجة) */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+    direction: rtl;
+}
+
+.menu-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 16px 20px;
+    border: 1px solid #eee;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    direction: rtl;
+    text-align: right;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.menu-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.menu-info {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+}
+
+.menu-info h3 {
+    font-size: 17px;
+    color: #222;
+    font-weight: 700;
+    margin: 0;
+    text-align: right;
+    width: 100%;
+}
+
+.menu-info .price {
+    font-size: 15px;
+    color: #d4af37;
+    font-weight: 800;
+    direction: rtl;
+    display: inline-block;
+    text-align: right;
+}
+
+/* استجابة الموبايل */
+@media (max-width: 768px) {
+    .hamburger {
+        display: flex;
+    }
+
+    .nav-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+        background-color: #1a1a1a;
+        flex-direction: column;
+        padding: 20px;
+        text-align: center;
+    }
+
+    .nav-menu.active {
+        display: flex;
+    }
+
+    .menu-grid {
+        grid-template-columns: 1fr;
+    }
+}

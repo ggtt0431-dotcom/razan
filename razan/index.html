@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مطعم وحلويات رزان - المنيو الإلكتروني</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- الهيدر والتنقل -->
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">مطعم وحلويات <span>رزان</span></div>
+            <button class="hamburger" aria-label="القائمة">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <nav class="nav-menu">
+                <a href="#menu-section" class="active">المنيو</a>
+                <a href="#contact">تواصل معنا</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- قسم الأقسام المخصص للموبايل -->
+    <section id="menu-section" class="menu-wrapper">
+        <h2 class="section-title">اختر من بين أشهى الأطباق والوجبات</h2>
+
+        <div class="categories-container">
+            <button class="filter-btn active" data-category="oriental">
+                <span class="icon steam-anim">🍲</span> الأكلات الشرقية
+            </button>
+            <button class="filter-btn" data-category="grills">
+                <span class="icon fire-anim">🔥</span> المشويات
+            </button>
+            <button class="filter-btn" data-category="shawarma">
+                <span class="icon float-anim">🥙</span> الشاورما
+            </button>
+            <button class="filter-btn" data-category="fastfood">
+                <span class="icon float-anim">🍔</span> الوجبات السريعة
+            </button>
+            <button class="filter-btn" data-category="kentucky">
+                <span class="icon float-anim">🍗</span> الكنتاكي
+            </button>
+            <button class="filter-btn" data-category="western">
+                <span class="icon steam-anim">🍝</span> المطبخ الغربي
+            </button>
+            <button class="filter-btn" data-category="pizza">
+                <span class="icon float-anim">🍕</span> البيتزا والمعجنات
+            </button>
+            <button class="filter-btn" data-category="appetizers">
+                <span class="icon float-anim">🥗</span> المقبلات والسلطات
+            </button>
+            <button class="filter-btn" data-category="boxes">
+                <span class="icon float-anim">📦</span> الحجز المسبق والبوكسات
+            </button>
+            <button class="filter-btn" data-category="drinks">
+                <span class="icon steam-anim">☕</span> المشروبات والقهوة
+            </button>
+            <button class="filter-btn" data-category="juices">
+                <span class="icon ice-container">🍹<span class="ice-anim">🧊</span></span> العصائر والموهيتو
+            </button>
+            <button class="filter-btn" data-category="desserts">
+                <span class="icon float-anim">🍰</span> الحلويات والأيس كريم
+            </button>
+        </div>
+
+        <!-- شبكة عرض الأطباق -->
+        <div id="menuItems" class="menu-grid"></div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
